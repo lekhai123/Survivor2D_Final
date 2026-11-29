@@ -58,7 +58,7 @@ public class AutoWeapon : MonoBehaviour
             Bullet bullet = bulletObj.GetComponent<Bullet>();
             if (bullet != null)
             {
-                bullet.SetDirection(direction);
+                bullet.SetDirection(direction, 12f);
             }
         }
     }

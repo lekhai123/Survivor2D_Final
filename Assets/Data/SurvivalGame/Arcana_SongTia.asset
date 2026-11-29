@@ -15,4 +15,5 @@ MonoBehaviour:
   arcanaId: A1
   arcanaName: "Song Tia T\u1ED1i Th\u01B0\u1EE3ng"
   description: 
+  icon: {fileID: -8823189627517357940, guid: d8d17ee0f711ab0499ac128e556a2d85, type: 3}
   effectType: 0

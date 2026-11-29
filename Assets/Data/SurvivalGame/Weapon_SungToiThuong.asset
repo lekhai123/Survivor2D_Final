@@ -15,10 +15,10 @@ MonoBehaviour:
   weaponId: 3
   weaponName: "\u0110\u1EA1i Ph\xE1o V\xF4 C\u1EF1c"
   bulletPoolTag: Bullet_Basic
-  baseDamage: 35
-  baseCooldown: 0.25
+  baseDamage: 1000
+  baseCooldown: 0.2
   baseProjectileCount: 5
-  spreadAngle: 10
+  spreadAngle: 16
   maxLevel: 5
   requiredPassive: {fileID: 0}
   requiredArcana: {fileID: 0}

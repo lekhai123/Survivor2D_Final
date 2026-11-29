@@ -9,6 +9,7 @@ public class HealthPickup : MonoBehaviour
         if (other.CompareTag("Player") && PlayerHealth.Instance != null)
         {
             PlayerHealth.Instance.Heal(healAmount);
+            AudioManager.Instance?.PlayPickupHealth();
             gameObject.SetActive(false);
         }
     }

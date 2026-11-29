@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveData
   passiveId: P1
   passiveName: "N\xF2ng S\xFAng B\u1EA1c"
-  statEffect: 1
+  statEffect: 0
   maxLevel: 5

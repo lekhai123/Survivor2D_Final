@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 276915310482693796}
   - component: {fileID: 7605069042341655253}
   - component: {fileID: 1484583906163668027}
+  - component: {fileID: 7919683387000201873}
   m_Layer: 3
   m_Name: Enemy_Normal
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
+  m_LocalScale: {x: 14, y: 14, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -81,10 +82,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: -4994420791162820217, guid: 4a774849676cdcb44b7cb76b3bd67d69, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -132,13 +133,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.24, y: 1.4}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8, y: 0.8}
   m_EdgeRadius: 0
 --- !u!114 &1484583906163668027
 MonoBehaviour:
@@ -152,11 +153,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33a6e40a6d0194148a3006849f7b162c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  mapEnemyVisuals:
+  - mapName: "Xanh kh\u1EDFi nguy\xEAn"
+    normalAnimator: {fileID: 9100000, guid: 99b7553046807a047b3d79a76d09e4d5, type: 2}
+    normalSprite: {fileID: 0}
+    eliteAnimator: {fileID: 0}
+    eliteSprite: {fileID: 0}
+    bossAnimator: {fileID: 9100000, guid: ded79e3980afb1c4caaa945c10a43515, type: 2}
+    bossSprite: {fileID: 0}
+  - mapName: "M\u01B0a nhi\u1EC7t \u0111\u1EDBi"
+    normalAnimator: {fileID: 9100000, guid: 79fb31770a3ea71428f70f48a5ebb00b, type: 2}
+    normalSprite: {fileID: 0}
+    eliteAnimator: {fileID: 0}
+    eliteSprite: {fileID: 0}
+    bossAnimator: {fileID: 9100000, guid: ed2c7c6a98a089045ac6469e4e9230a6, type: 2}
+    bossSprite: {fileID: 0}
+  - mapName: "Di t\xEDch c\u1ED5 \u0111\u1EA1i "
+    normalAnimator: {fileID: 9100000, guid: f3ade0d8ca6f4a54692937a8c96d5285, type: 2}
+    normalSprite: {fileID: 0}
+    eliteAnimator: {fileID: 0}
+    eliteSprite: {fileID: 0}
+    bossAnimator: {fileID: 9100000, guid: f592474bca552e44ab0746c525cfc9cd, type: 2}
+    bossSprite: {fileID: 0}
+  - mapName: "L\xE3nh \u0111\u1ECBa dung nham"
+    normalAnimator: {fileID: 9100000, guid: 41df0d2bd71fd11478bfdcf908feff6b, type: 2}
+    normalSprite: {fileID: 0}
+    eliteAnimator: {fileID: 0}
+    eliteSprite: {fileID: 0}
+    bossAnimator: {fileID: 9100000, guid: 016872d38177d3841840b3425b4a6b39, type: 2}
+    bossSprite: {fileID: 0}
+  - mapName: "Ph\xE1o \u0111\xE0i b\xF3ng t\u1ED1i"
+    normalAnimator: {fileID: 9100000, guid: 9c4b7db0ff41d754facbceee4d5d1860, type: 2}
+    normalSprite: {fileID: 0}
+    eliteAnimator: {fileID: 0}
+    eliteSprite: {fileID: 0}
+    bossAnimator: {fileID: 9100000, guid: 87087183dc8e2014b801c3d7b3693632, type: 2}
+    bossSprite: {fileID: 0}
   moveSpeed: 4.2
   maxHp: 15
   contactDamage: 10
-  separationRadius: 1.6
-  separationForce: 3.5
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 8
+  basePickupMagnetRadius: 6.5
+  pickupMagnetPullSpeed: 14
+  enemyBorderPadding: 0.4
+  normalSizeRatio: 1
+--- !u!95 &7919683387000201873
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300962357044202882}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

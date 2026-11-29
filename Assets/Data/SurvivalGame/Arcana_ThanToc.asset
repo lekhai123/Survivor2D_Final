@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6d73028eb4e754f823e62a28920a9f, type: 3}
+  m_Name: Arcana_ThanToc
+  m_EditorClassIdentifier: Assembly-CSharp::ArcanaData
+  arcanaId: A3
+  arcanaName: "Th\u1EA7n T\u1ED1c"
+  description: 
+  icon: {fileID: 9220358618464210521, guid: 0091ecfb95a1f47419138d02c5cefda6, type: 3}
+  effectType: 3

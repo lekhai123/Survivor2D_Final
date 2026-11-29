@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1703848667536971620}
   - component: {fileID: 3236617122019346987}
   - component: {fileID: 8807664705823924022}
+  - component: {fileID: -6924990322540216342}
   m_Layer: 0
   m_Name: TreasureChest
   m_TagString: Untagged
@@ -27,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8171182763156278536}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.026176924, y: 0, z: 0, w: 0.99965733}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2, y: 1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 8, y: 8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 3, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1703848667536971620
 SpriteRenderer:
   serializedVersion: 3
@@ -81,9 +82,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -635872550030299117, guid: cb66331b55728a047adb0076123f825b, type: 3}
   m_Color: {r: 0.9333334, g: 0.8666667, b: 0.509804, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -132,13 +133,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2.16, y: 2.16}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.45, y: 0.45}
   m_EdgeRadius: 0
 --- !u!114 &8807664705823924022
 MonoBehaviour:
@@ -152,3 +153,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282584acaaa6b304eacc58e91e901793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreasureChest
+--- !u!114 &-6924990322540216342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8171182763156278536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69e7b842bfae749498fd68b56a39e176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestGlowVFX
+  glowColor: {r: 1, g: 0.9316551, b: 0.015686274, a: 1}
+  haloSizeMultiplier: 2.6
+  rotateSpeed: 45
+  pulseSpeed: 3.5

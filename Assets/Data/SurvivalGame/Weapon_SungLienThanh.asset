@@ -15,8 +15,8 @@ MonoBehaviour:
   weaponId: 2
   weaponName: "S\xFAng Li\xEAn Thanh"
   bulletPoolTag: Bullet_Basic
-  baseDamage: 18
-  baseCooldown: 0.45
+  baseDamage: 100
+  baseCooldown: 0.3
   baseProjectileCount: 3
   spreadAngle: 12
   maxLevel: 5
