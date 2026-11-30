@@ -358,32 +358,127 @@ public class WaveDirector : MonoBehaviour
         if (chest.transform.parent != null && chest.transform.parent.lossyScale != Vector3.one)
             chest.transform.SetParent(null, true);
 
+        // 1. Lấy chiều cao thực tế của Player trên màn hình
+        float playerWorldHeight = 0.95f;
+        if (playerTransform != null)
+        {
+            SpriteRenderer pSr = playerTransform.GetComponentInChildren<SpriteRenderer>();
+            if (pSr != null && pSr.bounds.size.y > 0.1f)
+                playerWorldHeight = pSr.bounds.size.y;
+        }
+
+        // 2. Tính Scale chuẩn để rương cao đúng bằng Player, chiều ngang dài 1.25x cho cân đối
+        Vector3 balancedScale = Vector3.one;
+        SpriteRenderer cSr = chest.GetComponentInChildren<SpriteRenderer>();
+        if (cSr != null && cSr.sprite != null)
+        {
+            float nativeHeight = cSr.sprite.rect.height / cSr.sprite.pixelsPerUnit;
+            if (nativeHeight > 0.001f)
+            {
+                float scaleY = playerWorldHeight / nativeHeight;
+                float scaleX = scaleY * 1.25f;
+                balancedScale = new Vector3(scaleX, scaleY, 1f);
+            }
+        }
+
         ChestScaleLocker locker = chest.GetComponent<ChestScaleLocker>() ?? chest.AddComponent<ChestScaleLocker>();
-        // Khóa đúng Scale (8, 8, 1) của Prefab TreasureChest để rương Elite to bằng y hệt rương bình thường
-        locker.LockExactScale(new Vector3(8f, 8f, 1f));
+        locker.LockExactScaleAndHitbox(balancedScale, playerTransform);
     }
 }
+
 public class ChestScaleLocker : MonoBehaviour
 {
-    private Vector3 lockedLocalScale = new Vector3(8f, 8f, 1f);
+    private Vector3 lockedLocalScale = Vector3.one;
     private bool isLocked = false;
+    private Transform cachedPlayer;
+    private SpriteRenderer cachedSr;
+    private bool hasTriggeredPickup = false;
 
-    public void LockExactScale(Vector3 targetScale)
+    public void LockExactScaleAndHitbox(Vector3 targetScale, Transform playerTf)
     {
         lockedLocalScale = targetScale;
         isLocked = true;
+        cachedPlayer = playerTf;
+        hasTriggeredPickup = false;
         transform.localScale = lockedLocalScale;
+
+        SyncColliderTo80PercentSprite();
     }
 
     private void OnEnable()
     {
+        hasTriggeredPickup = false;
         if (isLocked)
+        {
             transform.localScale = lockedLocalScale;
+            SyncColliderTo80PercentSprite();
+        }
+    }
+
+    /// <summary>
+    /// Ép Collider2D luôn khớp chính xác 85% diện tích hình ảnh Sprite hiển thị của rương.
+    /// </summary>
+    private void SyncColliderTo80PercentSprite()
+    {
+        if (cachedSr == null)
+            cachedSr = GetComponentInChildren<SpriteRenderer>();
+
+        if (cachedSr == null || cachedSr.sprite == null) return;
+
+        Vector2 spriteLocalSize = cachedSr.sprite.bounds.size;
+        Vector2 spriteLocalCenter = cachedSr.sprite.bounds.center;
+
+        BoxCollider2D box = GetComponent<BoxCollider2D>();
+        if (box == null)
+        {
+            // Xóa CircleCollider2D cũ (nếu có) để dùng BoxCollider2D ôm sát hình chữ nhật của rương
+            if (TryGetComponent(out CircleCollider2D oldCircle))
+                Destroy(oldCircle);
+            box = gameObject.AddComponent<BoxCollider2D>();
+        }
+
+        box.isTrigger = true;
+        box.offset = spriteLocalCenter;
+        box.size = spriteLocalSize * 0.85f;
     }
 
     private void LateUpdate()
     {
-        if (isLocked && transform.localScale != lockedLocalScale)
+        if (!isLocked) return;
+
+        if (transform.localScale != lockedLocalScale)
+        {
             transform.localScale = lockedLocalScale;
+            SyncColliderTo80PercentSprite();
+        }
+
+        // Quét vùng chạm 80% thể tích rương trực tiếp (bắt nhạy 100% kể cả khi Player lướt nhanh)
+        if (hasTriggeredPickup || cachedSr == null || !cachedSr.enabled) return;
+
+        if (cachedPlayer == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) cachedPlayer = p.transform;
+            if (cachedPlayer == null) return;
+        }
+
+        Bounds b = cachedSr.bounds;
+        Vector2 pPos = cachedPlayer.position;
+        float halfW = b.extents.x * 0.80f + 0.22f;
+        float halfH = b.extents.y * 0.80f + 0.22f;
+
+        if (Mathf.Abs(pPos.x - b.center.x) <= halfW && Mathf.Abs(pPos.y - b.center.y) <= halfH)
+        {
+            hasTriggeredPickup = true;
+            if (ChestSystem.Instance != null)
+            {
+                ChestSystem.Instance.OpenChest();
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                SendMessage("OnTriggerEnter2D", cachedPlayer.GetComponent<Collider2D>(), SendMessageOptions.DontRequireReceiver);
+            }
+        }
     }
 }

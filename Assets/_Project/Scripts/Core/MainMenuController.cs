@@ -57,6 +57,7 @@ public class MainMenuController : MonoBehaviour
     private RectTransform collectionBody;
     private Button[] collectionTabButtons;
     private TextMeshProUGUI goldHeaderText;
+    private int formulaSubPageIndex = 0;
 
     public bool IsOpen => menuCanvas != null && menuCanvas.gameObject.activeInHierarchy;
 
@@ -364,6 +365,7 @@ public class MainMenuController : MonoBehaviour
         CreateText(logoBox.transform, "SubTitle", subTitle, 14.5f, FontStyles.Bold,
             new Color32(238, 244, 255, 255), new Vector2(0f, -28f), new Vector2(390f, 28f), TextAlignmentOptions.Center);
     }
+
     private void BuildRunDurationSelectorPanel(Transform root)
     {
         GameObject panel = new GameObject("RunDuration_Panel", typeof(RectTransform));
@@ -634,25 +636,95 @@ public class MainMenuController : MonoBehaviour
                 break;
 
             case 4:
-                TextMeshProUGUI evoTxt = CreateText(collectionBody, "EvoText",
-                    "<color=#FFE05C>1. TIẾN HÓA VŨ KHÍ (KHI MỞ RƯƠNG BÁU):</color>\n" +
-                    "  • <color=#6AE4FF>Cấp 1:</color> Súng Cơ Bản (Lv.5) + Nòng Súng Bạc + Rương  →  <b>SÚNG LIÊN THANH</b>\n" +
-                    "  • <color=#6AE4FF>Cấp 2:</color> Súng Liên Thanh (Lv.5) + Nòng Súng Bạc + Song Tia Tối Thượng + Rương  →  <b>ĐẠI PHÁO VÔ CỰC</b>\n" +
-                    "  • Cấp Nội Tại yêu cầu: Trận ≤10P: <b>Lv.1</b> | 15P: <b>Lv.2</b> | 20P: <b>Lv.3</b> | 30P: <b>Lv.5</b>\n\n" +
-                    "<color=#FFE05C>2. CÔNG THỨC EXP & TĂNG TRƯỞNG:</color>\n" +
-                    "  • EXP nhận = <b>EXP_Gốc × HệSốThờiGian</b> (3P–5P: <b>×1.35</b> | 6P–15P: <b>×1.00</b> | 18P–30P: <b>×0.82</b>)\n" +
-                    "  • EXP lên cấp = <b>Round(EXP_Trước × HệSố) + Level × 10</b> (Lv 1–5: ×1.30 | Lv 6–15: ×1.45 | Lv 16+: ×1.60)\n" +
-                    "  • Quái & Boss: Quái tăng <b>+28% chỉ số / 20s</b>; Boss có Giáp chống sốc tối đa <b>5.5% MaxHP/giây</b>.\n\n" +
-                    "<color=#FFE05C>3. CÔNG THỨC TÍNH VÀNG CUỐI TRẬN:</color>\n" +
-                    "  • Vàng gốc = <b>(SốPhútSống × 45) + (CấpĐộ × 15) + (SốLoạiRương × 30) + (Thắng: +250 / Thua: +30)</b>\n" +
-                    "  • Nhân mốc thời gian = <b>×[1 + (SốPhútChọn - 3) × 0.08]</b>  (VD: Trận 15P = <b>×1.96</b> | Trận 30P = <b>×3.16</b>)\n" +
-                    "  • Thưởng không mang Arcana: <b>×1.30 tổng Vàng</b> cuối trận.",
-                    13.5f, FontStyles.Normal, new Color32(242, 246, 255, 255), Vector2.zero, new Vector2(826f, 326f), TextAlignmentOptions.Left);
-                evoTxt.enableAutoSizing = true;
-                evoTxt.fontSizeMin = 11.5f;
-                evoTxt.fontSizeMax = 14f;
+                BuildFormulaGuideTab();
                 break;
         }
+    }
+
+    private void BuildFormulaGuideTab()
+    {
+        const int totalPages = 4;
+        formulaSubPageIndex = Mathf.Clamp(formulaSubPageIndex, 0, totalPages - 1);
+
+        string[] pageTitles =
+        {
+            "1/4: SÚNG & CHỈ SỐ LV.1 -> LV.5",
+            "2/4: THẺ LÊN CẤP, NỘI TẠI & ARCANA",
+            "3/4: ĐIỀU KIỆN TỪNG MỐC PHÚT (3P-30P)",
+            "4/4: CÔNG THỨC VÀNG & MẸO CHIẾN ĐẤU"
+        };
+
+        for (int p = 0; p < totalPages; p++)
+        {
+            int capturedPage = p;
+            float x = -312f + p * 208f;
+            Button pBtn = CreatePixelButton(collectionBody, "GuidePage_" + p, pageTitles[p],
+                p == formulaSubPageIndex ? PixelButtonStyle.GoldPrimary : PixelButtonStyle.SlateNeutral,
+                new Vector2(x, 148f), new Vector2(200f, 34f), 10.5f, out TextMeshProUGUI pLbl);
+            if (pLbl != null)
+            {
+                pLbl.enableAutoSizing = true;
+                pLbl.fontSizeMin = 9f;
+                pLbl.fontSizeMax = 11f;
+            }
+            pBtn.onClick.AddListener(() =>
+            {
+                formulaSubPageIndex = capturedPage;
+                AudioManager.Instance?.PlayButtonClick();
+                SelectCollectionTab(4);
+            });
+        }
+
+        string content = formulaSubPageIndex switch
+        {
+            0 =>
+                "<color=#FFE05C>CÁC LOẠI SÚNG & SỨC MẠNH LV.1 -> LV.5:</color>\n" +
+                "• <color=#6AE4FF>Súng Cơ Bản (ID 1 | Lv.1–5):</color> Gốc <b>36 DMG</b>, hồi chiêu <b>0.55s</b>, <b>1 tia</b>, tỏa <b>15°</b>.\n" +
+                "  → Lên cấp (Lv.1→5) tăng sát thương, nhịp bắn và độ dày đạn; lên Lv.5 + <b>Nòng Súng Bạc</b> + mở Rương sẽ tiến hóa thành <b>Súng Liên Thanh</b>.\n" +
+                "• <color=#6AE4FF>Súng Liên Thanh (ID 2 | Lv.1–5):</color> Gốc <b>63 DMG</b>, hồi chiêu <b>0.30s</b>, <b>3 tia</b>, tỏa <b>12°</b>.\n" +
+                "  → Lên cấp (Lv.1→5) tăng dồn sát thương/tốc độ xả đạn; đủ điều kiện (<b>Nòng Súng Bạc</b> + <b>Song Tia</b> + Rương) tiến hóa thành <b>Đại Pháo Vô Cực</b>.\n" +
+                "• <color=#6AE4FF>Đại Pháo Vô Cực (ID 3 | Lv.1–5):</color> Gốc <b>363 DMG</b>, hồi chiêu <b>0.25s</b>, <b>5 tia</b>, tỏa <b>16°</b>.\n" +
+                "  → Hỏa lực tối thượng bậc cuối (Lv.1→5); mỗi cấp vũ khí trong trận cộng thêm <b>+12%</b> hệ số độ khó/độ bền quái tương ứng.\n" +
+                "• <color=#FFE05C>Tăng chỉ số theo cấp & thời gian:</color> Mỗi lần lên LV cộng <b>+2% tốc chạy</b> (tối đa x2.60); mỗi <b>20s</b> trôi qua quái tăng <b>+28%</b> chỉ số.",
+
+            1 =>
+                "<color=#FFE05C>CƠ CHẾ CHỌN THẺ KHI LÊN CẤP & CÁC NHÓM THẺ:</color>\n" +
+                "• <color=#6AE4FF>Vũ Khí / Nòng (Bắt buộc đến khi max cấp):</color> Khi còn Vũ khí hoặc Nòng chưa đạt cấp tối đa/chưa tiến hóa, hệ thống luôn giữ slot ưu tiên cho Vũ khí/Nòng kèm các lựa chọn ngẫu nhiên; khi đã max cấp sẽ chuyển sang hoàn toàn ngẫu nhiên.\n" +
+                "• <color=#6AE4FF>Nội Tại (Passive):</color> Bổ trợ chỉ số và điều kiện tiến hóa súng theo từng mốc thời gian trận đấu.\n" +
+                "• <color=#6AE4FF>4 Thẻ Arcana (Tối đa 5 tầng/thẻ trong trận, mang tối đa 1/4 thẻ vào trận):</color>\n" +
+                "  - <b>Song Tia:</b> Tăng số tia/đạn bắn ra, là điều kiện cần để tiến hóa lên <b>Đại Pháo Vô Cực</b>.\n" +
+                "  - <b>Huyết Khế:</b> Tăng sát thương/chí mạng kèm cơ chế hút hồi phục theo chiến đấu.\n" +
+                "  - <b>Thần Tốc:</b> Tăng tốc độ di chuyển (giới hạn tốc chạy tối đa x2.60).\n" +
+                "  - <b>Liên Xạ:</b> Tăng nhịp bắn / tốc độ xả đạn (giới hạn hệ số tốc độ bắn tối đa x3.60).\n" +
+                "• <color=#6AE4FF>Thẻ Cơ Bản:</color> <b>+10 Sát thương cơ bản</b>, <b>+18% Tốc độ bắn</b>, hoặc <b>Hồi phục 45 Máu</b> ngay lập tức.",
+
+            2 =>
+                "<color=#FFE05C>ĐIỀU KIỆN & BIẾN ĐỘNG THEO TỪNG MỐC PHÚT (3P – 30P):</color>\n" +
+                "• <color=#6AE4FF>Mốc kết thúc & Boss:</color> Chọn mốc <b>N phút</b> (3P, 5P, 10P, 15P, 20P, 30P) thì Boss xuất hiện đúng mốc <b>N:00</b> (kèm 15s nhặt chiến lợi phẩm sau khi hạ Boss).\n" +
+                "• <color=#6AE4FF>Điều kiện cấp Nội Tại để tiến hóa:</color>\n" +
+                "  - Trận <b>≤ 10 phút</b>: yêu cầu Nội tại <b>Lv.1</b>\n" +
+                "  - Trận <b>15 phút</b>: yêu cầu Nội tại <b>Lv.2</b>  |  Trận <b>20 phút</b>: yêu cầu Nội tại <b>Lv.3</b>\n" +
+                "  - Trận <b>30 phút</b>: yêu cầu Nội tại <b>Lv.5</b>\n" +
+                "• <color=#6AE4FF>Nhịp EXP theo độ dài trận:</color> 3P–5P nhận <b>×1.35 EXP</b> | 6P–15P nhận <b>×1.00 EXP</b> | 18P–30P nhận <b>×0.82 EXP</b>.\n" +
+                "• <color=#6AE4FF>EXP cần để lên cấp:</color> <b>Round(EXP_Trước × HệSố) + Level × 10</b> (Lv 1–5: ×1.30 | Lv 6–15: ×1.45 | Lv 16+: ×1.60).\n" +
+                "• <color=#6AE4FF>Độ khó quái & Boss:</color> Quái tăng <b>+28% mỗi 20s</b>; Boss có giáp chống sốc tối đa <b>5.5% MaxHP/giây</b>.",
+
+            _ =>
+                "<color=#FFE05C>CÔNG THỨC VÀNG CUỐI TRẬN & MẸO CHIẾN ĐẤU:</color>\n" +
+                "• <color=#6AE4FF>Vàng gốc:</color> <b>(SốPhútSống × 45) + (CấpĐộ × 15) + (SốLoạiRương × 30) + (Thắng: +250 / Thua: +30)</b>.\n" +
+                "• <color=#6AE4FF>Hệ số mốc thời gian:</color> <b>×[1 + (SốPhútChọn - 3) × 0.08]</b> (VD: Trận 15P = <b>×1.96</b> | Trận 30P = <b>×3.16</b>).\n" +
+                "• <color=#6AE4FF>Thưởng đánh đổi Arcana:</color> Không trang bị thẻ Arcana khi vào trận sẽ được <b>×1.30 tổng Vàng</b> cuối trận (mỗi Arcana đang mang tăng thêm áp lực quái/Boss).\n" +
+                "• <color=#6AE4FF>Mẹo chơi hiệu quả:</color>\n" +
+                "  1. Ưu tiên nâng sớm <b>Súng Cơ Bản Lv.5</b> + <b>Nòng Súng Bạc</b> để mở khóa <b>Súng Liên Thanh</b> trước giai đoạn bầy quái đông.\n" +
+                "  2. Giữ vị trí thoáng, né quét Laser 360° và đòn lướt đón đầu của Boss; tận dụng 15s sau khi hạ Boss để gom hết rương và EXP."
+        };
+
+        TextMeshProUGUI guideTxt = CreateText(collectionBody, "FormulaGuideText", content,
+            13.5f, FontStyles.Normal, new Color32(242, 246, 255, 255),
+            new Vector2(0f, -24f), new Vector2(832f, 292f), TextAlignmentOptions.Left);
+        guideTxt.enableAutoSizing = true;
+        guideTxt.fontSizeMin = 11f;
+        guideTxt.fontSizeMax = 13.8f;
     }
 
     private void BuildArcanaDeckTab()
@@ -890,6 +962,7 @@ public class MainMenuController : MonoBehaviour
         ApplyCustomButtonStyle(btn, style, fontSize);
         return btn;
     }
+
     public class PixelButtonJuicyHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
     {
         private Vector3 targetScale = Vector3.one;

@@ -1,19 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a6d73028eb4e754f823e62a28920a9f, type: 3}
-  m_Name: Arcana_SongTia
-  m_EditorClassIdentifier: Assembly-CSharp::ArcanaData
-  arcanaId: A1
-  arcanaName: "Song Tia T\u1ED1i Th\u01B0\u1EE3ng"
-  description: 
-  icon: {fileID: -8823189627517357940, guid: d8d17ee0f711ab0499ac128e556a2d85, type: 3}
-  effectType: 0
+version https://git-lfs.github.com/spec/v1
+oid sha256:5faf9e8f13b5198b1f56e16d48fdf826009e00a5855cd96fa7c00ca7f7afab77
+size 616

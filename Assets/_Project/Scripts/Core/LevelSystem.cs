@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using TMPro;
 
 public class LevelSystem : MonoBehaviour
 {
@@ -495,23 +496,37 @@ public class LevelSystem : MonoBehaviour
         TextMeshProUGUI[] texts = btn.GetComponentsInChildren<TextMeshProUGUI>(true);
         if (texts.Length >= 2)
         {
-            TextMeshProUGUI topTag = texts[0].rectTransform.position.y >= texts[1].rectTransform.position.y ? texts[0] : texts[1];
-            TextMeshProUGUI mainTitle = topTag == texts[0] ? texts[1] : texts[0];
+            // Sắp xếp toàn bộ Text trên nút từ trên xuống dưới theo tọa độ Y
+            System.Array.Sort(texts, (a, b) => b.rectTransform.position.y.CompareTo(a.rectTransform.position.y));
 
-            topTag.text = opt.categoryTag;
-            topTag.color = opt.rarity switch
+            TextMeshProUGUI topTag = texts[0];
+            TextMeshProUGUI mainTitle = texts[texts.Length - 1];
+
+            Color tagColor = opt.rarity switch
             {
                 PixelArtUITheme.ItemRarityTier.LegendaryGold => PixelArtUITheme.GoldHighlight,
                 PixelArtUITheme.ItemRarityTier.RareBlue => new Color32(84, 214, 255, 255),
                 _ => PixelArtUITheme.TextCream
             };
 
+            topTag.text = opt.categoryTag;
+            topTag.color = tagColor;
+
+            // Nếu nút có từ 3 Text trở lên, ép sạch mọi Text nằm giữa thành cùng nhãn categoryTag (tránh sót chữ THẺ ARCANA cũ)
+            for (int k = 1; k < texts.Length - 1; k++)
+            {
+                texts[k].text = opt.categoryTag;
+                texts[k].color = tagColor;
+            }
+
             mainTitle.text = opt.title;
+            mainTitle.color = Color.white;
             mainTitle.fontSize = 16f;
         }
         else if (texts.Length == 1)
         {
             texts[0].text = opt.fullLabel;
+            texts[0].color = Color.white;
             texts[0].fontSize = 16f;
         }
 
@@ -574,18 +589,29 @@ public class LevelSystem : MonoBehaviour
             if (btn == null || !btn.gameObject.activeInHierarchy) continue;
 
             TextMeshProUGUI[] texts = btn.GetComponentsInChildren<TextMeshProUGUI>(true);
-            if (texts.Length < 2) continue;
+            if (texts.Length == 0) continue;
 
-            TextMeshProUGUI topTag = texts[0].rectTransform.position.y >= texts[1].rectTransform.position.y ? texts[0] : texts[1];
-            TextMeshProUGUI mainTitle = topTag == texts[0] ? texts[1] : texts[0];
-
-            string titleLower = (mainTitle.text ?? "").ToLowerInvariant();
-            if (titleLower.Contains("cơ bản") || titleLower.Contains("sát thương cơ bản") || titleLower.Contains("tốc độ bắn") || titleLower.Contains("hồi phục"))
+            bool isBasicCard = false;
+            for (int t = 0; t < texts.Length; t++)
             {
-                if (topTag.text != "CƠ BẢN")
+                string s = (texts[t].text ?? "").ToLowerInvariant();
+                if (s.Contains("cơ bản") || s.Contains("co ban") || s.Contains("sát thương") || s.Contains("tốc độ bắn") || s.Contains("hồi phục") || s.Contains("+10") || s.Contains("+18%"))
                 {
-                    topTag.text = "CƠ BẢN";
-                    topTag.color = PixelArtUITheme.TextCream;
+                    isBasicCard = true;
+                    break;
+                }
+            }
+
+            if (isBasicCard)
+            {
+                for (int t = 0; t < texts.Length; t++)
+                {
+                    string upper = (texts[t].text ?? "").ToUpperInvariant();
+                    if (upper.Contains("ARCANA") || upper == "CƠ BẢN")
+                    {
+                        texts[t].text = "CƠ BẢN";
+                        texts[t].color = PixelArtUITheme.TextCream;
+                    }
                 }
             }
         }
