@@ -58,7 +58,7 @@ public class PauseMenuController : MonoBehaviour
 
     private void EnsureActiveEventSystem()
     {
-        EventSystem[] systems = FindObjectsByType<EventSystem>(FindObjectsInactive.Include);
+        EventSystem[] systems = FindObjectsByType<EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         if (systems == null || systems.Length == 0)
         {
             GameObject esObj = new GameObject("EventSystem");
@@ -113,7 +113,7 @@ public class PauseMenuController : MonoBehaviour
         GameObject topPauseObj = GameObject.Find("TopRight_PauseBtn");
         if (topPauseObj == null)
         {
-            Button[] allBtns = FindObjectsByType<Button>(FindObjectsInactive.Include);
+            Button[] allBtns = FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             for (int i = 0; i < allBtns.Length; i++)
             {
                 if (allBtns[i] == null) continue;
